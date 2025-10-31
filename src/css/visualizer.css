@@ -1,0 +1,73 @@
+/* ========================================
+   VISUALIZER.CSS - Canvas & Visualizer Styles
+   ======================================== */
+
+/* Canvas Styling */
+#visualizerCanvas {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(99, 102, 241, 0.05) 0%,
+    transparent 70%
+  );
+  animation: pulseBackground 8s ease-in-out infinite;
+}
+
+@keyframes pulseBackground {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Overlay Info (if needed) */
+.overlay-info {
+  position: absolute;
+  left: 32px;
+  top: 96px;
+  color: var(--fg);
+  font-size: 14px;
+  z-index: 10;
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-lg);
+  min-width: 200px;
+}
+
+.overlay-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+
+.overlay-info p {
+  font-size: 13px;
+  color: var(--fg-secondary);
+  margin: 4px 0;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .overlay-info {
+    left: 16px;
+    top: 80px;
+    font-size: 12px;
+    padding: 12px 16px;
+    min-width: 160px;
+  }
+  
+  .overlay-info h3 {
+    font-size: 12px;
+  }
+  
+  .overlay-info p {
+    font-size: 11px;
+  }
+}
+

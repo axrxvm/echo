@@ -1,0 +1,72 @@
+/* ========================================
+   THEMES.CSS - Color Themes
+   ======================================== */
+
+/* Default Theme (Dark with Purple Accent) */
+:root {
+  --bg: #0a0e1a;
+  --bg-secondary: #111827;
+  --fg: #f0f4f8;
+  --fg-secondary: #9ca3af;
+  --accent: #6366f1;
+  --accent-hover: #7c3aed;
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-accent: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --gradient-bg: linear-gradient(180deg, #0a0e1a 0%, #1a1f35 100%);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --bg-secondary: #1a1f2e;
+  --fg: #e6eef6;
+  --fg-secondary: #8b92a8;
+  --accent: #7c4dff;
+  --accent-hover: #651fff;
+  --gradient-primary: linear-gradient(135deg, #7c4dff 0%, #651fff 100%);
+  --gradient-accent: linear-gradient(135deg, #7c4dff 0%, #9575cd 100%);
+  --gradient-bg: linear-gradient(180deg, #0b0f1a 0%, #1a1f2e 100%);
+}
+
+/* Neon Theme */
+[data-theme="neon"] {
+  --bg: #05060a;
+  --bg-secondary: #0d0f17;
+  --fg: #f0f8ff;
+  --fg-secondary: #7dd3c0;
+  --accent: #39ff14;
+  --accent-hover: #00ff00;
+  --gradient-primary: linear-gradient(135deg, #39ff14 0%, #00ff00 100%);
+  --gradient-accent: linear-gradient(135deg, #39ff14 0%, #7dd3c0 100%);
+  --gradient-bg: linear-gradient(180deg, #05060a 0%, #0a0d14 100%);
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --bg: #f7fafc;
+  --bg-secondary: #edf2f7;
+  --fg: #1a202c;
+  --fg-secondary: #4a5568;
+  --accent: #5a67d8;
+  --accent-hover: #4c51bf;
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-accent: linear-gradient(135deg, #5a67d8 0%, #667eea 100%);
+  --gradient-bg: linear-gradient(180deg, #f7fafc 0%, #edf2f7 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 20px rgba(90, 103, 216, 0.3);
+}
+
+/* Theme transition */
+body,
+.controls-panel,
+.control-card,
+.btn,
+header {
+  transition: background-color 300ms ease, 
+              color 300ms ease,
+              border-color 300ms ease;
+}
+

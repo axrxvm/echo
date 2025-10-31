@@ -1,0 +1,118 @@
+/* ========================================
+   NAVBAR.CSS - Navigation Bar
+   ======================================== */
+
+header {
+  position: relative;
+  z-index: var(--z-navbar);
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-md);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  min-height: 72px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.logo-icon {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.4));
+  transition: all var(--transition-fast);
+}
+
+.logo:hover .logo-icon {
+  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+  transform: rotate(5deg);
+}
+
+/* Logo Title */
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Menu Button (Mobile Only) */
+#menuBtn {
+  display: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--fg);
+  padding: 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  align-items: center;
+  justify-content: center;
+}
+
+#menuBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+#menuBtn:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#menuBtn:active {
+  transform: scale(0.95);
+}
+
+#menuBtn svg {
+  display: block;
+}
+
+/* Show menu button only on mobile */
+@media (max-width: 768px) {
+  #menuBtn {
+    display: inline-flex;
+  }
+  
+  .header-content {
+    padding: 12px 20px;
+    min-height: 64px;
+  }
+  
+  header h1 {
+    font-size: 22px;
+  }
+  
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+  }
+}

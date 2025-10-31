@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Echo — Audio Visualizer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2305060a' stroke='%2350a0ff' stroke-width='2'/><path d='M12 10 L12 22 L22 16 Z' fill='%2350a0ff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="stylesheet" href="src/css/layout.css">
+  <link rel="stylesheet" href="src/css/navbar.css">
+  <link rel="stylesheet" href="src/css/control-panel.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/themes.css">
+  <link rel="stylesheet" href="src/css/visualizer.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-content">
+        <div class="logo">
+          <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 10 L12 22 L22 16 Z" fill="currentColor"/>
+          </svg>
+          <h1>Echo</h1>
+        </div>
+        <div class="header-actions">
+          <button id="menuBtn" aria-label="Open controls">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="visualizerCanvas"></canvas>
+    </main>
+    <aside id="controlPanel" class="controls-panel" role="dialog" aria-label="Controls" aria-hidden="true">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h2>Controls</h2>
+          <small class="panel-sub">Audio & Visualization</small>
+        </div>
+        <button id="panelClose" class="panel-close" aria-label="Close controls">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="4" x2="16" y2="16"></line>
+            <line x1="16" y1="4" x2="4" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="controls-content">
+        <!-- Now Playing -->
+        <div class="control-section">
+          <h3 class="section-title">Now Playing</h3>
+          <div class="control-card">
+            <div class="now-playing" id="nowPlaying">
+              <div class="track-info">
+                <div class="track-title">No track loaded</div>
+                <div class="track-artist">Select an audio file to begin</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio Source -->
+        <div class="control-section">
+          <h3 class="section-title">Audio Source</h3>
+          <div class="control-card">
+            <label class="file-upload-wrapper">
+              <input id="fileInput" type="file" accept="audio/*">
+              <div class="file-upload-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 2 L10 12 M6 8 L10 12 L14 8"/>
+                  <path d="M3 15 L3 17 C3 17.6 3.4 18 4 18 L16 18 C16.6 18 17 17.6 17 17 L17 15"/>
+                </svg>
+                <span>Choose Audio File</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="control-section">
+          <h3 class="section-title">Playback</h3>
+          <div class="control-card">
+            <div class="playback-buttons">
+              <button id="playPauseBtn" class="btn-icon btn-play" title="Play" data-state="paused">
+                <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5 L8 19 L19 12 Z"/>
+                </svg>
+                <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                  <rect x="6" y="4" width="4" height="16" rx="1"/>
+                  <rect x="14" y="4" width="4" height="16" rx="1"/>
+                </svg>
+              </button>
+              <button id="micToggle" class="btn-icon" title="Microphone">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="2" width="6" height="11" rx="3"/>
+                  <path d="M5 10 C5 14 8.13 17 12 17 C15.87 17 19 14 19 10"/>
+                  <line x1="12" y1="17" x2="12" y2="22"/>
+                  <line x1="8" y1="22" x2="16" y2="22"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="volume">Volume</label>
+                <span class="control-value" id="volumeValue">100%</span>
+              </div>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1">
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="seek">Position</label>
+                <span class="control-value" id="seekValue">0:00</span>
+              </div>
+              <input id="seek" type="range" min="0" max="100" value="0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Visualization -->
+        <div class="control-section">
+          <h3 class="section-title">Visualization</h3>
+          <div class="control-card">
+            <div class="control-group">
+              <label class="control-label" for="visualMode">Mode</label>
+              <select id="visualMode" class="modern-select">
+                <option value="bars">Frequency Bars</option>
+                <option value="wave">Waveform</option>
+                <option value="spectrum">Radial Spectrum</option>
+                <option value="aurora">Aurora Waves</option>
+                <option value="glassline">Glass Line Spectrum</option>
+                <option value="dotmatrix">Dot Matrix</option>
+                <option value="shockwave">Shockwave Ripple Grid</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="control-section">
+          <h3 class="section-title">Appearance</h3>
+          <div class="control-card">
+            <div class="control-group">
+              <label class="control-label" for="themeSelect">Theme</label>
+              <div class="theme-selector">
+                <button class="theme-btn" data-theme="dark" title="Dark">
+                  <span class="theme-color" style="background: #0b0f1a;"></span>
+                  Dark
+                </button>
+                <button class="theme-btn active" data-theme="neon" title="Neon">
+                  <span class="theme-color" style="background: #05060a;"></span>
+                  Neon
+                </button>
+              </div>
+              <select id="themeSelect" class="modern-select" style="display: none;">
+                <option value="dark">Dark Mode</option>
+                <option value="neon">Neon</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="control-section">
+          <h3 class="section-title">Actions</h3>
+          <div class="control-card">
+            <div class="action-grid">
+              <button id="fullscreenBtn" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 6 L2 2 L6 2 M12 2 L16 2 L16 6 M16 12 L16 16 L12 16 M6 16 L2 16 L2 12"/>
+                </svg>
+                Fullscreen
+              </button>
+              <button id="recordBtn" class="btn btn-danger">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                  <circle cx="9" cy="9" r="6"/>
+                </svg>
+                Record
+              </button>
+            </div>
+            <div class="action-grid">
+              <button id="savePreset" class="btn btn-outline">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 16 L4 16 C3.4 16 3 15.6 3 15 L3 3 C3 2.4 3.4 2 4 2 L11 2 L15 6 L15 15 C15 15.6 14.6 16 14 16Z"/>
+                  <path d="M6 2 L6 6 L12 6 L12 2"/>
+                </svg>
+                Save
+              </button>
+              <button id="loadPreset" class="btn btn-outline">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 8 L9 2 L15 8 M9 2 L9 15"/>
+                </svg>
+                Load
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <footer>
+      <div class="footer-content">
+        <span>Echo Audio Visualizer</span>
+        <span class="separator">•</span>
+        <a href="https://github.com/axrxvm" target="_blank" rel="noopener noreferrer" class="footer-link">Made by Aarav Mehta</a>
+        <span class="separator">•</span>
+        <a href="https://github.com/axrxvm/echo" target="_blank" rel="noopener noreferrer" class="footer-link">Source on Github</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
